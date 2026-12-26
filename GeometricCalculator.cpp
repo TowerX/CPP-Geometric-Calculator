@@ -5,53 +5,37 @@ Purpose: Simple Geometric Calculator > Calculate the area of given sides.
 FileName: GeometricCalculator.cpp : This file contains the 'main' function.
 */
 
-// Include required libraries
+#include <cmath>
 #include <iostream>
-#include <stdlib.h>
-#include <iomanip>
 
 using namespace std;
 
 int main()
 {
-	// First Part
+	double base, height;
+	cout << "Enter the triangle's base and perpendicular height, in that order.\n";
+	if (!(cin >> base >> height) || !isfinite(base) || !isfinite(height)
+		|| base <= 0 || height <= 0)
+	{
+		cerr << "Enter two positive numbers for the base and height.\n";
+		return 1;
+	}
 
-	// Declare and initialize: Variable sideA of Type int with a value of 3.
-	int sideA;
-	// Declare and initialize: Variable sideB of Type int with a value of 4.
-	int sideB;
-	// Declare variable area of type int.
-	int area;
-	//Taking input values from user
-	cout<<"\n Enter sides";
-	cin>>sideA>>sideB;
-	// Calculate area.
-	area = (sideA * sideB) / 2;
-	// Output the value of sideA, sideB and area calculation to the console with some text. Added a new line at the end to separate the content.
-	cout << "The sides of the triangle measure " << sideA << " and " << sideB << "." << " The area is " << area << "."<< "\n";
+	cout << "Base = " << base << ", height = " << height
+		<< ", area = " << base * height / 2 << '\n';
 
-	// Second Part
+	cout << "Enter a multiplier to scale both the base and height.\n";
+	double multiplier;
+	if (!(cin >> multiplier) || !isfinite(multiplier) || multiplier <= 0)
+	{
+		cerr << "Enter a positive multiplier.\n";
+		return 1;
+	}
 
-	// Declare and initialize: Variable dSideA of Type double with a value of 0.
-	double dSideA;
-	// Declare and initialize: Variable sideB of Type double with a value of 0.
-	double dSideB;
-	//Taking input values from user
-	cout<<"\n Enter sides";
-	cin>>dSideA>>dSideB;
-        // Declare a variable to hold the multiplier value for easy access.
-	int multiplier;
-	cout<<"\n Enter multiplier value";
-	cin>>multiplier;
-	// Assign the value of sideA multiplied by 5 to the variable dSideA and dSideB respectively. (side * multiplier).
-	dSideA = (sideA * multiplier);
-	dSideB = (sideB * multiplier);
-	// Create a new area variable of Type double called dArea.
-	double dArea;
-	// Calculate the area
-	dArea = (dSideA * dSideB) / 2;
-	// Output the value of dSideA, sideB and dArea calculation to the console with some text.
-	cout << setprecision(1) << fixed << "The sides of the triangle measure " << dSideA << " and " << dSideB << "." << " The area is " << dArea << "\n";
+	const double scaledBase = base * multiplier;
+	const double scaledHeight = height * multiplier;
+	cout << "Scaled base = " << scaledBase << ", height = " << scaledHeight
+		<< ", area = " << scaledBase * scaledHeight / 2 << '\n';
 
 	return 0;
 }
